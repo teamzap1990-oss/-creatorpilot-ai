@@ -231,8 +231,8 @@ document.getElementById("scriptAnalyze").addEventListener("click", function() {
 
   document.getElementById("scriptFeedback").textContent =
     "Предварительная оценка: " + Math.min(score, 100) +
-    "/100\n\nПервые слова сценария: " + firstPart +
-    "\n\n" + tips.join("\n\n");
+    "/100\\n\\nПервые слова сценария: " + firstPart +
+    "\\n\\n" + tips.join("\\n\\n");
 
   document.getElementById("scriptResult").style.display = "block";
 });</script>
