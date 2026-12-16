@@ -22,10 +22,7 @@ body{margin:0;background:#0b0d12;color:#f5f5f5;font-family:Arial,sans-serif}
 header{padding:25px 20px;border-bottom:1px solid #252936}
 .logo{font-size:23px;font-weight:800;letter-spacing:1px}
 .logo span{color:#a78bfa}
-.container{max-width:1100px;margin:auto;padding:25px 20px}
-.welcome{margin:25px 0 30px}
-.welcome h1{font-size:30px;margin-bottom:8px}
-.welcome p{color:#9299a8}
+.container{max-width:1100px;margin:
 .badge{display:inline-block;background:#211b35;color:#bba5ff;padding:7px 12px;border-radius:20px;font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
 .card{background:#151923;border:1px solid #252b38;border-radius:16px;padding:20px}
