@@ -165,7 +165,7 @@ if (engagementViews < 3) {
 }
 
 recommendation = tips.join("\\n\\n");
-  document.getElementById("summary").textContent = summary;
+ document.getElementById("score").textContent = score + " / 100"; document.getElementById("summary").textContent = summary;
   document.getElementById("details").textContent = details;
   document.getElementById("recommendation").textContent = recommendation;
   document.getElementById("result").style.display = "block";
