@@ -164,7 +164,7 @@ if (engagementViews < 3) {
   tips.push("ВОВЛЕЧЁННОСТЬ: Реакция аудитории выглядит обнадёживающе. Продолжай тестировать похожие форматы.");
 }
 
-recommendation = tips.join("\n\n");
+recommendation = tips.join("\\n\\n");
   document.getElementById("summary").textContent = summary;
   document.getElementById("details").textContent = details;
   document.getElementById("recommendation").textContent = recommendation;
