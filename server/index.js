@@ -82,7 +82,20 @@ footer{text-align:center;color:#646b79;padding:30px;font-size:12px}
 
 <p class="note">На данном этапе используется предварительная расчётная модель. Данные вводятся вручную. Подключение Instagram и полноценный AI-анализ будут добавлены отдельно.</p>
 </div>
-</main>
+<div class="panel">
+  <h2>AI-анализ сценария Reels</h2>
+  <p>Проверь свой сценарий и найди способы сделать его сильнее.</p>
+
+  <label>Текст сценария</label>
+  <textarea id="scriptText" rows="8" placeholder="Вставь сюда текст своего Reels..."></textarea>
+
+  <button id="scriptAnalyze">Анализировать сценарий</button>
+
+  <div id="scriptResult" style="display:none;margin-top:20px">
+    <h3>Предварительный анализ</h3>
+    <p id="scriptFeedback"></p>
+  </div>
+</div> </main>
 <footer>CREATORPILOT AI · YOUR GROWTH STARTS HERE</footer>
 
 <script>
@@ -170,7 +183,59 @@ recommendation = tips.join("\\n\\n");
   document.getElementById("recommendation").textContent = recommendation;
   document.getElementById("result").style.display = "block";
 });
-</script>
+document.getElementById("scriptAnalyze").addEventListener("click", function() {
+  var text = document.getElementById("scriptText").value.trim();
+
+  if (text.length < 20) {
+    alert("Добавь больше текста. Нужен сценарий хотя бы из 20 символов.");
+    return;
+  }
+
+  var words = text.split(/\s+/);
+  var score = 50;
+  var tips = [];
+
+  if (words.length >= 30) {
+    score += 10;
+  } else {
+    tips.push("СЦЕНАРИЙ: Попробуй развить мысль. Сейчас текста может быть недостаточно для полноценного ролика.");
+  }
+
+  var firstPart = words.slice(0, 8).join(" ");
+
+  if (/[?!]/.test(firstPart)) {
+    score += 10;
+  } else {
+    tips.push("НАЧАЛО: Попробуй начать с провокационного вопроса, сильного утверждения или неожиданного факта.");
+  }
+
+  if (/ты|тебя|твой|твоя|почему|как/i.test(text)) {
+    score += 10;
+  } else {
+    tips.push("КОНТАКТ С АУДИТОРИЕЙ: Обратись непосредственно к зрителю. Покажи, почему эта тема касается именно его.");
+  }
+
+  if (/вывод|поэтому|помни|главное|итог/i.test(text)) {
+    score += 10;
+  } else {
+    tips.push("ФИНАЛ: Добавь сильный вывод или мысль, которая останется у зрителя после просмотра.");
+  }
+
+  if (words.length > 100) {
+    tips.push("ДЛИТЕЛЬНОСТЬ: Проверь, нет ли лишних фраз. Убери повторы и оставь только важное.");
+  }
+
+  if (tips.length === 0) {
+    tips.push("Сценарий выглядит структурированным. Теперь проверь его на практике и оцени удержание аудитории.");
+  }
+
+  document.getElementById("scriptFeedback").textContent =
+    "Предварительная оценка: " + Math.min(score, 100) +
+    "/100\n\nПервые слова сценария: " + firstPart +
+    "\n\n" + tips.join("\n\n");
+
+  document.getElementById("scriptResult").style.display = "block";
+});</script>
 </body>
 </html>`;
 
